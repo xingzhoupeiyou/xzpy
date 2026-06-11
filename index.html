@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>各年级试听课时间表</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: "微软雅黑", sans-serif;
+        }
+        body {
+            background: #f0f5ff;
+            padding: 40px 20px;
+        }
+        .container {
+            max-width: 900px;
+            margin: 0 auto;
+            background: #fff;
+            padding: 30px;
+            border-radius: 12px;
+            box-shadow: 0 2px 15px rgba(0,0,0,0.1);
+        }
+        h2 {
+            text-align: center;
+            color: #222;
+            margin-bottom: 35px;
+            font-size: 26px;
+        }
+        /* 年级按钮区域 */
+        .grade-btns {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 12px;
+            justify-content: center;
+            margin-bottom: 30px;
+        }
+        .grade-btn {
+            padding: 10px 22px;
+            border: none;
+            border-radius: 8px;
+            background: #2563eb;
+            color: #fff;
+            font-size: 16px;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+        .grade-btn:hover,
+        .grade-btn.active {
+            background: #1d4ed8;
+        }
+        /* 课表容器 */
+        .table-wrap {
+            display: none;
+            text-align: center;
+        }
+        .table-wrap.show {
+            display: block;
+        }
+        .class-img {
+            width: 100%;
+            max-width: 800px;
+            height: auto;
+        }
+        /* 二维码样式 */
+        .qrcode {
+            margin-top: 20px;
+            text-align: center;
+        }
+        .qrcode img {
+            width: 150px;
+            height: 150px;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h2>各年级试听课时间表</h2>
+
+        <!-- 年级切换按钮 -->
+        <div class="grade-btns">
+            <button class="grade-btn active" data-grade="g1">大升一</button>
+            <button class="grade-btn" data-grade="g2">一升二</button>
+            <button class="grade-btn" data-grade="g3">二升三</button>
+            <button class="grade-btn" data-grade="g4">三升四</button>
+            <button class="grade-btn" data-grade="g5">四升五</button>
+            <button class="grade-btn" data-grade="g6">新初一</button>
+        </div>
+
+        <!-- 一年级课表 -->
+        <div class="table-wrap show" id="g1">
+            <img class="class-img" src="https://i.postimg.cc/PxQBDWfr/xinyi.png">
+            <!-- 二维码 -->
+            <div class="qrcode">
+                <img src="https://i.postimg.cc/dVRgGrjp/1.jpg" alt="二维码">
+            </div>
+        </div>
+
+        <!-- 二年级课表（已修复） -->
+        <div class="table-wrap" id="g2">
+            <img class="class-img" src="https://i.postimg.cc/PJ8Yc4C9/xiner.png" alt="二年级课表">
+<div class="qrcode">
+                <img src="https://i.postimg.cc/htrccHwk/2.jpg" alt="二维码">
+            </div>
+        </div>
+
+        <!-- 三年级课表 -->
+        <div class="table-wrap" id="g3">
+            <img class="class-img" src="https://i.postimg.cc/s2R6JM0k/xinsan.png" alt="三年级课表">
+<div class="qrcode">
+                <img src="https://i.postimg.cc/J459kjqk/3.jpg" alt="二维码">
+            </div>
+        </div>
+
+          <!-- 四年级课表 -->
+        <div class="table-wrap" id="g4">
+	<img class="class-img" src="https://i.postimg.cc/FKqhf0Zy/xinsi.png" alt="四年级课表">
+<div class="qrcode">
+                <img src="https://i.postimg.cc/nrtPsL90/4.jpg" alt="二维码">
+            </div>
+</div>
+        <!-- 五年级课表 -->
+        <div class="table-wrap" id="g5">
+	<img class="class-img" src="https://i.postimg.cc/ZRMv5997/xinwu.png" alt="五年级课表">
+<div class="qrcode">
+                <img src="https://i.postimg.cc/W4FWXZGb/5.jpg" alt="二维码">
+            </div>
+</div>
+        <!-- 初一年级课表 -->
+        <div class="table-wrap" id="g6">
+	<img class="class-img" src="https://i.postimg.cc/3xT1T6Q5/chuyi.png" alt="七年级课表">
+<div class="qrcode">
+                <img src="https://i.postimg.cc/m2LmKJYS/7.jpg" alt="二维码">
+            </div>
+</div>
+    </div>
+
+    <script>
+        // 获取所有按钮和课表区域
+        const btns = document.querySelectorAll('.grade-btn');
+        const tables = document.querySelectorAll('.table-wrap');
+
+        btns.forEach(btn => {
+            btn.addEventListener('click', function () {
+                // 移除所有按钮选中状态
+                btns.forEach(b => b.classList.remove('active'));
+                // 给当前点击按钮加选中样式
+                this.classList.add('active');
+
+                // 隐藏所有课表
+                tables.forEach(tab => tab.classList.remove('show'));
+                // 显示对应年级课表
+                const grade = this.dataset.grade;
+                document.getElementById(grade).classList.add('show');
+            });
+        });
+    </script>
+</body>
+</html>
